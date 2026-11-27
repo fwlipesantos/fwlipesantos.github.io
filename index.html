@@ -43,7 +43,7 @@ img{max-width:100%;display:block}
 header{position:sticky;top:0;z-index:20;backdrop-filter:blur(10px);background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--border)}
 .bar{max-width:860px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .brand{font-weight:600;font-size:1.05rem;text-decoration:none;display:flex;align-items:center;gap:9px}
-.brand i{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 var(--red);animation:pulse 2.4s ease-out infinite}
+.brand i{width:11px;height:11px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 var(--red);animation:pulse 2.4s ease-out infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--red) 55%,transparent)}100%{box-shadow:0 0 0 10px transparent}}
 nav{display:flex;gap:6px}
 nav a{text-decoration:none;color:var(--soft);font-size:.92rem;padding:8px 12px;border-radius:7px;transition:color .2s,background .2s}
@@ -51,7 +51,7 @@ nav a:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 7%,transpar
 .nav-toggle{display:none;background:none;border:1px solid var(--border);border-radius:7px;width:38px;height:38px;color:var(--ink);cursor:pointer;font-size:1.1rem}
 
 main{display:block}
-section{padding:104px 0}
+section{padding:128px 0}
 section + section{border-top:1px solid var(--border)}
 h2{font-size:clamp(1.5rem,3vw,1.9rem);font-weight:600;letter-spacing:-.02em;margin:0 0 28px;min-height:1.2em}
 .eyebrow{font-size:.8rem;color:var(--red);font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin:0 0 8px}
@@ -107,7 +107,6 @@ h2{font-size:clamp(1.5rem,3vw,1.9rem);font-weight:600;letter-spacing:-.02em;marg
 
 .timeline{list-style:none;margin:0;padding:0;border-left:1px solid var(--border)}
 .timeline li{position:relative;padding:0 0 32px 28px}
-.timeline li:last-child{padding-bottom:0}
 .timeline i{position:absolute;left:-5px;top:4px;width:9px;height:9px;border-radius:50%;background:var(--red);transition:transform .25s ease,box-shadow .25s ease}
 .timeline li:hover i{transform:scale(1.5);box-shadow:0 0 0 5px color-mix(in srgb,var(--red) 20%,transparent)}
 .timeline li:hover h3{color:var(--red)}
@@ -132,7 +131,7 @@ footer{padding:32px 0 56px;color:var(--soft);font-size:.85rem}
   nav{position:fixed;top:64px;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--border);flex-direction:column;padding:10px;gap:2px;transform:translateY(-130%);transition:transform .25s ease;opacity:0}
   nav.open{transform:translateY(0);opacity:1}
   .nav-toggle{display:block}
-  section{padding:52px 0}
+  section{padding:72px 0}
   .hero{padding:60px 0 52px}
   .facts{grid-template-columns:1fr;gap:4px 0}
   .facts dt{margin-top:10px}
@@ -151,7 +150,7 @@ footer{padding:32px 0 56px;color:var(--soft);font-size:.85rem}
 
 <header>
   <div class="bar">
-    <a class="brand" href="#inicio"><i></i>Felipe Santos</a>
+    <a class="brand" href="#inicio" aria-label="Felipe Santos, início"><i></i></a>
     <button class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
     <nav id="nav">
       <a href="#sobre">Sobre</a>
