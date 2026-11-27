@@ -51,32 +51,48 @@ section + section{border-top:1px solid var(--border)}
 h2{font-size:clamp(1.5rem,3vw,1.9rem);font-weight:600;letter-spacing:-.02em;margin:0 0 28px}
 .eyebrow{font-size:.8rem;color:var(--red);font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin:0 0 8px}
 
-.hero{padding:96px 0 80px}
-.hero h1{font-size:clamp(2.4rem,7vw,3.6rem);font-weight:700;letter-spacing:-.03em;line-height:1.05;margin:0 0 14px}
-.hero .role{color:var(--soft);font-size:clamp(1.05rem,2.4vw,1.25rem);margin:0 0 22px}
+.hero{position:relative;padding:96px 0 80px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-20% -10%;z-index:0;pointer-events:none;
+  background:radial-gradient(circle at 28% 22%,color-mix(in srgb,var(--red) 20%,transparent),transparent 60%),
+    radial-gradient(circle at 78% 65%,color-mix(in srgb,var(--red) 12%,transparent),transparent 55%);
+  filter:blur(60px);animation:drift 16s ease-in-out infinite alternate}
+.hero::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.5;
+  background-image:radial-gradient(circle,var(--border) 1px,transparent 1.4px);background-size:26px 26px}
+.hero > .wrap{position:relative;z-index:1}
+@keyframes drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-3%,2%,0) scale(1.08)}}
+.hero h1{font-size:clamp(2.4rem,7vw,3.6rem);font-weight:700;letter-spacing:-.03em;line-height:1.05;margin:0 0 14px;min-height:1.05em}
+.hero .role{color:var(--soft);font-size:clamp(1.05rem,2.4vw,1.25rem);margin:0 0 22px;min-height:1.4em}
 .hero p.lead{max-width:62ch;font-size:1.05rem;color:var(--soft);margin:0 0 32px}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:9px;border:1px solid var(--border);text-decoration:none;font-weight:500;font-size:.95rem;background:none;color:var(--ink);cursor:pointer;transition:border-color .2s,transform .2s}
-.btn:hover{border-color:var(--ink);transform:translateY(-1px)}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:9px;border:1px solid var(--border);text-decoration:none;font-weight:500;font-size:.95rem;background:none;color:var(--ink);cursor:pointer;transition:border-color .2s,transform .2s,box-shadow .2s}
+.btn:hover{border-color:var(--ink);transform:translateY(-2px);box-shadow:0 10px 24px -14px color-mix(in srgb,var(--ink) 60%,transparent)}
 .btn.primary{background:var(--red);border-color:var(--red);color:#fff}
+.btn.primary:hover{box-shadow:0 10px 26px -10px color-mix(in srgb,var(--red) 70%,transparent)}
+.btn.primary::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transition:left .7s ease}
+.btn.primary:hover::after{left:120%}
 
 .facts{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:12px 28px;font-size:.98rem}
 .facts dt{color:var(--soft)}
 .facts dd{margin:0}
 
 .projects{display:grid;gap:18px}
-.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--red) 45%,var(--border));box-shadow:0 16px 32px -16px color-mix(in srgb,var(--red) 25%,transparent)}
 .card h3{margin:0 0 4px;font-size:1.15rem;font-weight:600}
 .card .status{color:var(--red);font-size:.82rem;font-weight:500;margin:0 0 12px}
 .card p{margin:0 0 16px;color:var(--soft);font-size:.96rem}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
-.tags span{font-size:.78rem;padding:4px 10px;border-radius:999px;border:1px solid var(--border);color:var(--soft)}
+.tags span,.chips span{font-size:.78rem;padding:4px 10px;border-radius:999px;border:1px solid var(--border);color:var(--soft);transition:border-color .2s,color .2s,transform .2s}
+.tags span:hover,.chips span:hover{border-color:var(--red);color:var(--ink);transform:translateY(-1px)}
 .card .btn{padding:8px 14px;font-size:.88rem}
 
 .timeline{list-style:none;margin:0;padding:0;border-left:1px solid var(--border)}
 .timeline li{position:relative;padding:0 0 32px 28px}
 .timeline li:last-child{padding-bottom:0}
-.timeline i{position:absolute;left:-5px;top:4px;width:9px;height:9px;border-radius:50%;background:var(--red)}
+.timeline i{position:absolute;left:-5px;top:4px;width:9px;height:9px;border-radius:50%;background:var(--red);transition:transform .25s ease,box-shadow .25s ease}
+.timeline li:hover i{transform:scale(1.5);box-shadow:0 0 0 5px color-mix(in srgb,var(--red) 20%,transparent)}
+.timeline li:hover h3{color:var(--red)}
+.timeline h3{transition:color .2s ease}
 .timeline time{display:block;color:var(--soft);font-size:.82rem;margin:0 0 4px}
 .timeline h3{margin:0 0 2px;font-size:1.05rem;font-weight:600}
 .timeline .org{color:var(--soft);font-size:.9rem}
@@ -103,8 +119,11 @@ footer{padding:32px 0 56px;color:var(--soft);font-size:.85rem}
   .facts dt{margin-top:10px}
 }
 
-[data-rv]{opacity:0;transform:translateY(10px);transition:opacity .6s ease,transform .6s ease}
-[data-rv].in{opacity:1;transform:none}
+[data-rv]{opacity:0;transform:translateY(14px);filter:blur(4px);transition:opacity .7s ease,transform .7s ease,filter .7s ease;transition-delay:var(--dl,0s)}
+[data-rv].in{opacity:1;transform:none;filter:none}
+.projects [data-rv]:nth-child(1){--dl:0s} .projects [data-rv]:nth-child(2){--dl:.1s} .projects [data-rv]:nth-child(3){--dl:.2s}
+.timeline [data-rv]:nth-child(1){--dl:0s} .timeline [data-rv]:nth-child(2){--dl:.08s} .timeline [data-rv]:nth-child(3){--dl:.16s} .timeline [data-rv]:nth-child(4){--dl:.24s} .timeline [data-rv]:nth-child(5){--dl:.32s}
+.stackgrid [data-rv]:nth-child(1){--dl:0s} .stackgrid [data-rv]:nth-child(2){--dl:.06s} .stackgrid [data-rv]:nth-child(3){--dl:.12s} .stackgrid [data-rv]:nth-child(4){--dl:.18s} .stackgrid [data-rv]:nth-child(5){--dl:.24s} .stackgrid [data-rv]:nth-child(6){--dl:.3s}
 @media (prefers-reduced-motion:reduce){ [data-rv]{opacity:1;transform:none;transition:none} html{scroll-behavior:auto} }
 </style>
 </head>
@@ -125,13 +144,15 @@ footer{padding:32px 0 56px;color:var(--soft);font-size:.85rem}
 </header>
 
 <main>
-  <section class="hero wrap" id="inicio">
-    <h1>Felipe Santos</h1>
-    <p class="role mono">Cloud · IA · Engineering</p>
-    <p class="lead">Construo pipelines que levam o dado da fonte até quem decide: ingestão por APIs e arquivos, carga incremental, transformação em SQL e PySpark, orquestração com Airflow e controles de Data Quality antes de qualquer base chegar em produção.</p>
-    <div class="cta">
-      <a class="btn primary" id="cvBtn" href="#" download>Baixar currículo em PDF</a>
-      <a class="btn" href="#contato">Falar comigo</a>
+  <section class="hero" id="inicio">
+    <div class="wrap">
+      <h1 id="heroTitle">Felipe Santos</h1>
+      <p class="role mono" id="heroRole">Cloud · IA · Engineering</p>
+      <p class="lead">Construo pipelines que levam o dado da fonte até quem decide: ingestão por APIs e arquivos, carga incremental, transformação em SQL e PySpark, orquestração com Airflow e controles de Data Quality antes de qualquer base chegar em produção.</p>
+      <div class="cta">
+        <a class="btn primary" id="cvBtn" href="#" download>Baixar currículo em PDF</a>
+        <a class="btn" href="#contato">Falar comigo</a>
+      </div>
     </div>
   </section>
 
@@ -150,21 +171,21 @@ footer{padding:32px 0 56px;color:var(--soft);font-size:.85rem}
     <p class="eyebrow">Projetos</p>
     <h2>Três repositórios sobre os preços da ANP</h2>
     <div class="projects">
-      <div class="card">
+      <div class="card" data-rv>
         <h3>Pipeline de preços da ANP no Oracle</h3>
         <p class="status">Engenharia de dados</p>
         <p>Lê os arquivos semestrais da ANP, que mudam de layout com os anos, e carrega num modelo dimensional no Oracle. Os postos guardam histórico com SCD tipo 2, a carga é idempotente com MERGE, registros inválidos vão para quarentena com o motivo e cada arquivo é controlado por hash.</p>
         <div class="tags"><span>Python</span><span>Oracle</span><span>SQL avançado</span><span>modelagem dimensional</span><span>SCD tipo 2</span><span>Docker</span></div>
         <a class="btn" href="https://github.com/fwlipesantos/precos-anp" target="_blank" rel="noopener">Ver no GitHub</a>
       </div>
-      <div class="card">
+      <div class="card" data-rv>
         <h3>Esteira de dados no Airflow 3</h3>
         <p class="status">Orquestração e entrega</p>
         <p>Coloca o pipeline para rodar em DAGs no Airflow 3, com imagem Docker própria e os ambientes dev, homologação e produção no Kubernetes gerenciado pelo Rancher. Toda mudança passa por pull request, com testes e validação das DAGs no CI, e só chega em homologação e produção com aprovação.</p>
         <div class="tags"><span>Airflow 3</span><span>Kubernetes</span><span>Rancher</span><span>Helm</span><span>GitHub Actions</span><span>shell script</span></div>
         <a class="btn" href="https://github.com/fwlipesantos/esteira-anp" target="_blank" rel="noopener">Ver no GitHub</a>
       </div>
-      <div class="card">
+      <div class="card" data-rv>
         <h3>Qualidade e confiabilidade dos dados</h3>
         <p class="status">Qualidade e operação</p>
         <p>Checagens de qualidade depois de cada carga, alertas de falha, atraso e variação de volume, fichas de cada processo com origem, destino, janela e responsável, e um laboratório de incidentes com falhas investigadas do log até a causa raiz.</p>
@@ -178,11 +199,9 @@ footer{padding:32px 0 56px;color:var(--soft);font-size:.85rem}
     <p class="eyebrow">Trajetória</p>
     <h2>Experiência</h2>
     <ol class="timeline">
-      <li><i></i><time class="mono">2026 até hoje</time><h3>Analista de dados pleno</h3><span class="org">Winover</span><p>Pipelines em produção com Python, Airflow, SQL, PySpark, Databricks e Microsoft Fabric. Integração por APIs, controles de Data Quality e investigação de falhas até a causa raiz.</p></li>
-      <li><i></i><time class="mono">2026</time><h3>Analista de BI júnior</h3><span class="org">Tel Contact Center</span><p>Dashboards gerenciais em Power BI para o Banco Safra, com modelagem e validação dos dados.</p></li>
-      <li><i></i><time class="mono">2025 a 2026</time><h3>Analista de dados júnior</h3><span class="org">Winover</span><p>Rotinas SQL para bases operacionais, automações em Python e indicadores para cobrança e canais digitais.</p></li>
-      <li><i></i><time class="mono">2024 a 2025</time><h3>Assistente de planejamento</h3><span class="org">Winover</span><p>Monitoramento de indicadores, gestão de discadores e de vários CRMs.</p></li>
-      <li><i></i><time class="mono">2021 a 2022</time><h3>Suporte técnico</h3><span class="org">ICOMON Tecnologia</span><p>Atendimento a incidentes em SAP e sistemas corporativos.</p></li>
+      <li data-rv><i></i><time class="mono">2026 até hoje</time><h3>Analista de dados pleno</h3><span class="org">Winover</span><p>Pipelines em produção com Python, Airflow, SQL, PySpark, Databricks e Microsoft Fabric. Integração por APIs, controles de Data Quality e investigação de falhas até a causa raiz.</p></li>
+      <li data-rv><i></i><time class="mono">2026</time><h3>Analista de BI júnior</h3><span class="org">Tel Contact Center</span><p>Dashboards gerenciais em Power BI para o Banco Safra, com modelagem e validação dos dados.</p></li>
+      <li data-rv><i></i><time class="mono">2025 a 2026</time><h3>Analista de dados júnior</h3><span class="org">Winover</span><p>Rotinas SQL para bases operacionais, automações em Python e indicadores para cobrança e canais digitais.</p></li>
     </ol>
   </section>
 
@@ -190,19 +209,19 @@ footer{padding:32px 0 56px;color:var(--soft);font-size:.85rem}
     <p class="eyebrow">Stack</p>
     <h2>Ferramentas do dia a dia</h2>
     <div class="stackgrid">
-      <div><h3>Código e orquestração</h3><div class="chips"><span>Python</span><span>Airflow</span><span>Airflow 3</span><span>Git</span><span>GitHub Actions</span></div></div>
-      <div><h3>Bancos de dados</h3><div class="chips"><span>SQL</span><span>Oracle</span></div></div>
-      <div><h3>Infraestrutura</h3><div class="chips"><span>Linux</span><span>Docker</span><span>Kubernetes</span><span>Rancher</span></div></div>
-      <div><h3>Dados em escala</h3><div class="chips"><span>PySpark</span><span>Databricks</span><span>Microsoft Fabric</span></div></div>
-      <div><h3>Qualidade e integração</h3><div class="chips"><span>Data Quality</span><span>APIs</span></div></div>
-      <div><h3>Visualização</h3><div class="chips"><span>Power BI</span></div></div>
+      <div data-rv><h3>Código e orquestração</h3><div class="chips"><span>Python</span><span>Airflow</span><span>Airflow 3</span><span>Git</span><span>GitHub Actions</span></div></div>
+      <div data-rv><h3>Bancos de dados</h3><div class="chips"><span>SQL</span><span>Oracle</span></div></div>
+      <div data-rv><h3>Infraestrutura</h3><div class="chips"><span>Linux</span><span>Docker</span><span>Kubernetes</span><span>Rancher</span></div></div>
+      <div data-rv><h3>Dados em escala</h3><div class="chips"><span>PySpark</span><span>Databricks</span><span>Microsoft Fabric</span></div></div>
+      <div data-rv><h3>Qualidade e integração</h3><div class="chips"><span>Data Quality</span><span>APIs</span></div></div>
+      <div data-rv><h3>Visualização</h3><div class="chips"><span>Power BI</span><span>Tableau</span></div></div>
     </div>
   </section>
 
   <section class="wrap contact" id="contato" data-rv>
     <p class="eyebrow">Contato</p>
     <h2>Vamos conversar</h2>
-    <p style="color:var(--soft);max-width:60ch;margin:0 0 20px">Aberto a vagas de engenharia de dados. O jeito mais rápido de falar comigo é pelo e-mail.</p>
+    <p style="color:var(--soft);max-width:60ch;margin:0 0 20px">Aberto a vagas de cloud, analista de dados, MIS e áreas relacionadas. O jeito mais rápido de falar comigo é pelo e-mail.</p>
     <a class="mail" id="mailBig" href="#"></a>
     <div class="cta">
       <a class="btn" id="liBtn" href="#" target="_blank" rel="noopener">LinkedIn</a>
@@ -247,6 +266,26 @@ const io = new IntersectionObserver(es => es.forEach(en => {
   io.unobserve(en.target);
 }), {rootMargin:"0px 0px -10% 0px"});
 document.querySelectorAll("[data-rv]").forEach(el => io.observe(el));
+
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (!reduceMotion){
+  const GLY = "01<>/{}[]=+*#%_$";
+  function scramble(el, dur){
+    const txt = el.textContent;
+    const t0 = performance.now();
+    (function tick(){
+      const p = Math.min(1, (performance.now() - t0) / dur);
+      el.textContent = txt.split("").map((c, i) => {
+        if (c === " ") return " ";
+        const reveal = p * txt.length - 4;
+        return i < reveal ? txt[i] : GLY[Math.floor(Math.random() * GLY.length)];
+      }).join("");
+      if (p < 1) requestAnimationFrame(tick); else el.textContent = txt;
+    })();
+  }
+  scramble(document.getElementById("heroTitle"), 650);
+  setTimeout(() => scramble(document.getElementById("heroRole"), 550), 220);
+}
 </script>
 </body>
 </html>
