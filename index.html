@@ -32,7 +32,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Geist",system-u
 .bgfx{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.4;
   background-image:radial-gradient(circle,var(--border) 1px,transparent 1.4px);background-size:26px 26px}
 .bgfx::after{content:"";position:absolute;inset:0;
-  background:radial-gradient(280px circle at var(--mx,-999px) var(--my,-999px),color-mix(in srgb,var(--red) 16%,transparent),transparent 70%)}
+  background:radial-gradient(280px circle at var(--mx,-999px) var(--my,-999px),color-mix(in srgb,var(--ink) 10%,transparent),transparent 70%)}
 header,main,footer{position:relative;z-index:1}
 a{color:inherit}
 img{max-width:100%;display:block}
@@ -51,17 +51,15 @@ nav a:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 7%,transpar
 .nav-toggle{display:none;background:none;border:1px solid var(--border);border-radius:7px;width:38px;height:38px;color:var(--ink);cursor:pointer;font-size:1.1rem}
 
 main{display:block}
-section{padding:72px 0}
+section{padding:104px 0}
 section + section{border-top:1px solid var(--border)}
-h2{position:relative;display:inline-block;font-size:clamp(1.5rem,3vw,1.9rem);font-weight:600;letter-spacing:-.02em;margin:0 0 28px;min-height:1.2em}
-h2::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .8s cubic-bezier(.2,.8,.2,1) .15s}
-h2.in::after{transform:scaleX(1)}
+h2{font-size:clamp(1.5rem,3vw,1.9rem);font-weight:600;letter-spacing:-.02em;margin:0 0 28px;min-height:1.2em}
 .eyebrow{font-size:.8rem;color:var(--red);font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin:0 0 8px}
 
-.hero{position:relative;padding:96px 0 80px;overflow:hidden}
+.hero{position:relative;padding:112px 0 96px;overflow:hidden}
 .hero::before{content:"";position:absolute;inset:-20% -10%;z-index:0;pointer-events:none;
-  background:radial-gradient(circle at 24% 18%,color-mix(in srgb,var(--red) 7%,transparent),transparent 45%),
-    radial-gradient(circle at 80% 70%,color-mix(in srgb,var(--red) 5%,transparent),transparent 40%);
+  background:radial-gradient(circle at 24% 18%,color-mix(in srgb,var(--ink) 6%,transparent),transparent 45%),
+    radial-gradient(circle at 80% 70%,color-mix(in srgb,var(--ink) 4%,transparent),transparent 40%);
   filter:blur(60px);animation:drift 16s ease-in-out infinite alternate}
 .hero > .wrap{position:relative;z-index:1}
 @keyframes drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-3%,2%,0) scale(1.08)}}
@@ -188,7 +186,7 @@ footer{padding:32px 0 56px;color:var(--soft);font-size:.85rem}
         <h3>Esteira de dados no Airflow 3</h3>
         <p class="status">Orquestração e entrega</p>
         <p>Coloca o pipeline para rodar em DAGs no Airflow 3, com imagem Docker própria e os ambientes dev, homologação e produção no Kubernetes gerenciado pelo Rancher. Toda mudança passa por pull request, com testes e validação das DAGs no CI, e só chega em homologação e produção com aprovação.</p>
-        <div class="tags"><span>Airflow 3</span><span>Kubernetes</span><span>Rancher</span><span>Helm</span><span>GitHub Actions</span><span>shell script</span></div>
+        <div class="tags"><span>Airflow 3</span><span>Kubernetes</span><span>Rancher</span><span>Helm</span><span>CI/CD</span><span>shell script</span></div>
         <a class="btn" href="https://github.com/fwlipesantos/esteira-anp" target="_blank" rel="noopener">Ver no GitHub</a>
       </div>
       <div class="card" data-rv>
@@ -215,7 +213,7 @@ footer{padding:32px 0 56px;color:var(--soft);font-size:.85rem}
     <p class="eyebrow">Stack</p>
     <h2 data-scr>Ferramentas do dia a dia</h2>
     <div class="stackgrid">
-      <div data-rv><h3>Código e orquestração</h3><div class="chips"><span>Python</span><span>Airflow</span><span>Airflow 3</span><span>Git</span><span>GitHub Actions</span></div></div>
+      <div data-rv><h3>Código e orquestração</h3><div class="chips"><span>Python</span><span>Airflow</span><span>Airflow 3</span><span>Git</span><span>CI/CD</span></div></div>
       <div data-rv><h3>Bancos de dados</h3><div class="chips"><span>SQL</span><span>Oracle</span></div></div>
       <div data-rv><h3>Infraestrutura</h3><div class="chips"><span>Linux</span><span>Docker</span><span>Kubernetes</span><span>Rancher</span></div></div>
       <div data-rv><h3>Dados em escala</h3><div class="chips"><span>PySpark</span><span>Databricks</span><span>Microsoft Fabric</span></div></div>
