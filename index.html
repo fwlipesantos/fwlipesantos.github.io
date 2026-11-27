@@ -61,11 +61,27 @@ h2{font-size:clamp(1.5rem,3vw,1.9rem);font-weight:600;letter-spacing:-.02em;marg
   background:radial-gradient(circle at 24% 18%,color-mix(in srgb,var(--ink) 6%,transparent),transparent 45%),
     radial-gradient(circle at 80% 70%,color-mix(in srgb,var(--ink) 4%,transparent),transparent 40%);
   filter:blur(60px);animation:drift 16s ease-in-out infinite alternate}
-.hero > .wrap{position:relative;z-index:1}
+.hero > .wrap{position:relative;z-index:1;max-width:1040px;display:grid;gap:40px}
+@media (min-width:860px){ .hero > .wrap{grid-template-columns:1.05fr .95fr;align-items:center} }
 @keyframes drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-3%,2%,0) scale(1.08)}}
 .hero h1{font-size:clamp(2.4rem,7vw,3.6rem);font-weight:700;letter-spacing:-.03em;line-height:1.05;margin:0 0 14px;min-height:1.05em}
 .hero .role{color:var(--soft);font-size:clamp(1.05rem,2.4vw,1.25rem);margin:0 0 22px;min-height:1.4em}
 .hero p.lead{max-width:62ch;font-size:1.05rem;color:var(--soft);margin:0 0 32px}
+
+.term{background:#101012;border:1px solid #2A2A2E;border-radius:12px;overflow:hidden;box-shadow:0 30px 60px -28px rgba(0,0,0,.55);font-family:"Geist Mono",ui-monospace,monospace}
+.term-bar{display:flex;gap:6px;padding:11px 14px;background:#1A1A1D;border-bottom:1px solid #2A2A2E}
+.term-bar i{width:10px;height:10px;border-radius:50%}
+.term-bar i:nth-child(1){background:#FF5F56}
+.term-bar i:nth-child(2){background:#FFBD2E}
+.term-bar i:nth-child(3){background:#27C93F}
+.term-body{padding:18px 20px;color:#D8D8DC;font-size:.82rem;line-height:1.75;min-height:200px;white-space:pre-wrap;word-break:break-word}
+.term-body div{min-height:1.75em}
+.t-p{color:#FF5B5B;font-weight:600}
+.t-d{color:#6E6E76}
+.t-i{color:#7AA2F7}
+.t-ok{color:#3ECF8E;font-weight:600}
+.cur{display:inline-block;width:7px;height:1em;background:#D8D8DC;vertical-align:-2px;margin-left:2px;animation:curblink .9s steps(1) infinite}
+@keyframes curblink{50%{opacity:0}}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 .btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:9px;border:1px solid var(--border);text-decoration:none;font-weight:500;font-size:.95rem;background:none;color:var(--ink);cursor:pointer;transition:border-color .2s,transform .2s,box-shadow .2s}
 .btn:hover{border-color:var(--ink);transform:translateY(-2px);box-shadow:0 10px 24px -14px color-mix(in srgb,var(--ink) 60%,transparent)}
@@ -150,12 +166,18 @@ footer{padding:32px 0 56px;color:var(--soft);font-size:.85rem}
 <main>
   <section class="hero" id="inicio">
     <div class="wrap">
-      <h1 id="heroTitle">Felipe Santos</h1>
-      <p class="role mono" id="heroRole">Cloud · IA · Engineering</p>
-      <p class="lead">Construo pipelines que levam o dado da fonte até quem decide: ingestão por APIs e arquivos, carga incremental, transformação em SQL e PySpark, orquestração com Airflow e controles de Data Quality antes de qualquer base chegar em produção.</p>
-      <div class="cta">
-        <a class="btn primary" id="cvBtn" href="#" download>Baixar currículo em PDF</a>
-        <a class="btn" href="#contato">Falar comigo</a>
+      <div>
+        <h1 id="heroTitle">Felipe Santos</h1>
+        <p class="role mono" id="heroRole">Cloud · IA · Engineering</p>
+        <p class="lead">Construo pipelines que levam o dado da fonte até quem decide: ingestão por APIs e arquivos, carga incremental, transformação em SQL e PySpark, orquestração com Airflow e controles de Data Quality antes de qualquer base chegar em produção.</p>
+        <div class="cta">
+          <a class="btn primary" id="cvBtn" href="#" download>Baixar currículo em PDF</a>
+          <a class="btn" href="#contato">Falar comigo</a>
+        </div>
+      </div>
+      <div class="term" aria-hidden="true">
+        <div class="term-bar"><i></i><i></i><i></i></div>
+        <div class="term-body" id="termBody"></div>
       </div>
     </div>
   </section>
@@ -165,8 +187,7 @@ footer{padding:32px 0 56px;color:var(--soft);font-size:.85rem}
     <h2 data-scr>Do dado bruto à produção</h2>
     <dl class="facts">
       <dt>Cargo atual</dt><dd>Analista de dados pleno</dd>
-      <dt>Foco</dt><dd>Engenharia de dados e DevOps de dados</dd>
-      <dt>Operações atendidas</dt><dd>Santander, Carrefour, Crefisa e DMCARD</dd>
+      <dt>Foco</dt><dd>DevOps, Data Analytics e Cloud IA</dd>
       <dt>Também no dia a dia</dt><dd>Airflow 3, Oracle, Kubernetes e Rancher</dd>
     </dl>
   </section>
@@ -225,7 +246,7 @@ footer{padding:32px 0 56px;color:var(--soft);font-size:.85rem}
   <section class="wrap contact" id="contato" data-rv>
     <p class="eyebrow">Contato</p>
     <h2 data-scr>Vamos conversar</h2>
-    <p style="color:var(--soft);max-width:60ch;margin:0 0 20px">Aberto a vagas de cloud, analista de dados, MIS e áreas relacionadas. O jeito mais rápido de falar comigo é pelo e-mail.</p>
+    <p style="color:var(--soft);max-width:60ch;margin:0 0 20px">Tenho interesse em oportunidades de cloud, analista de dados, MIS e áreas relacionadas. O jeito mais rápido de falar comigo é pelo e-mail.</p>
     <a class="mail" id="mailBig" href="#"></a>
     <div class="cta">
       <a class="btn" id="liBtn" href="#" target="_blank" rel="noopener">LinkedIn</a>
@@ -288,6 +309,48 @@ const io = new IntersectionObserver(es => es.forEach(en => {
   io.unobserve(el);
 }), {rootMargin:"0px 0px -10% 0px"});
 document.querySelectorAll("[data-rv],[data-scr]").forEach(el => io.observe(el));
+
+const esc = s => s.replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const TERM_LINES = [
+  [{t:"$ ",c:"t-p"},{t:"airflow dags trigger pipeline_anp_oracle"}],
+  [{t:""}],
+  [{t:"[09:12:03] ",c:"t-d"},{t:"INFO  ",c:"t-i"},{t:"DAG pipeline_anp_oracle iniciada"}],
+  [{t:"[09:12:04] ",c:"t-d"},{t:"INFO  ",c:"t-i"},{t:"task extract_anp ........ "},{t:"OK",c:"t-ok"}],
+  [{t:"[09:12:06] ",c:"t-d"},{t:"INFO  ",c:"t-i"},{t:"task load_oracle_merge ... "},{t:"OK",c:"t-ok"}],
+  [{t:"[09:12:07] ",c:"t-d"},{t:"INFO  ",c:"t-i"},{t:"task dq_checks ........... "},{t:"OK",c:"t-ok"}],
+  [{t:"[09:12:07] ",c:"t-ok"},{t:"SUCCESS ",c:"t-ok"},{t:"pipeline_anp_oracle finalizada ✓",c:"t-ok"}]
+];
+function renderSegs(segs, n){
+  let out = "", left = n;
+  for (const s of segs){
+    if (left <= 0) break;
+    const part = s.t.slice(0, left);
+    out += s.c ? `<span class="${s.c}">${esc(part)}</span>` : esc(part);
+    left -= part.length;
+  }
+  return out;
+}
+function runTerminal(body, instant){
+  const divs = TERM_LINES.map(() => document.createElement("div"));
+  divs.forEach(d => body.appendChild(d));
+  if (instant){
+    TERM_LINES.forEach((segs, i) => divs[i].innerHTML = renderSegs(segs, Infinity));
+    return;
+  }
+  let li = 0;
+  (function nextLine(){
+    if (li >= TERM_LINES.length) return;
+    const segs = TERM_LINES[li], full = segs.reduce((n, s) => n + s.t.length, 0);
+    let n = 0;
+    (function tick(){
+      n++;
+      divs[li].innerHTML = renderSegs(segs, n) + '<span class="cur"></span>';
+      if (n < full) requestAnimationFrame(tick);
+      else { divs[li].innerHTML = renderSegs(segs, full); li++; setTimeout(nextLine, 140); }
+    })();
+  })();
+}
+runTerminal(document.getElementById("termBody"), reduceMotion);
 
 if (!reduceMotion){
   scramble(document.getElementById("heroTitle"), 650);
