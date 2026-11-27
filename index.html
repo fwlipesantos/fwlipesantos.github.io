@@ -29,6 +29,11 @@
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5}
+.bgfx{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.4;
+  background-image:radial-gradient(circle,var(--border) 1px,transparent 1.4px);background-size:26px 26px}
+.bgfx::after{content:"";position:absolute;inset:0;
+  background:radial-gradient(280px circle at var(--mx,-999px) var(--my,-999px),color-mix(in srgb,var(--red) 16%,transparent),transparent 70%)}
+header,main,footer{position:relative;z-index:1}
 a{color:inherit}
 img{max-width:100%;display:block}
 :focus-visible{outline:2px solid var(--red);outline-offset:3px}
@@ -48,7 +53,9 @@ nav a:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 7%,transpar
 main{display:block}
 section{padding:72px 0}
 section + section{border-top:1px solid var(--border)}
-h2{font-size:clamp(1.5rem,3vw,1.9rem);font-weight:600;letter-spacing:-.02em;margin:0 0 28px}
+h2{position:relative;display:inline-block;font-size:clamp(1.5rem,3vw,1.9rem);font-weight:600;letter-spacing:-.02em;margin:0 0 28px;min-height:1.2em}
+h2::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .8s cubic-bezier(.2,.8,.2,1) .15s}
+h2.in::after{transform:scaleX(1)}
 .eyebrow{font-size:.8rem;color:var(--red);font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin:0 0 8px}
 
 .hero{position:relative;padding:96px 0 80px;overflow:hidden}
@@ -56,8 +63,6 @@ h2{font-size:clamp(1.5rem,3vw,1.9rem);font-weight:600;letter-spacing:-.02em;marg
   background:radial-gradient(circle at 24% 18%,color-mix(in srgb,var(--red) 7%,transparent),transparent 45%),
     radial-gradient(circle at 80% 70%,color-mix(in srgb,var(--red) 5%,transparent),transparent 40%);
   filter:blur(60px);animation:drift 16s ease-in-out infinite alternate}
-.hero::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.5;
-  background-image:radial-gradient(circle,var(--border) 1px,transparent 1.4px);background-size:26px 26px}
 .hero > .wrap{position:relative;z-index:1}
 @keyframes drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-3%,2%,0) scale(1.08)}}
 .hero h1{font-size:clamp(2.4rem,7vw,3.6rem);font-weight:700;letter-spacing:-.03em;line-height:1.05;margin:0 0 14px;min-height:1.05em}
@@ -128,6 +133,7 @@ footer{padding:32px 0 56px;color:var(--soft);font-size:.85rem}
 </style>
 </head>
 <body>
+<div class="bgfx" aria-hidden="true"></div>
 
 <header>
   <div class="bar">
@@ -158,7 +164,7 @@ footer{padding:32px 0 56px;color:var(--soft);font-size:.85rem}
 
   <section class="wrap" id="sobre" data-rv>
     <p class="eyebrow">Sobre</p>
-    <h2>Do dado bruto à produção</h2>
+    <h2 data-scr>Do dado bruto à produção</h2>
     <dl class="facts">
       <dt>Cargo atual</dt><dd>Analista de dados pleno</dd>
       <dt>Foco</dt><dd>Engenharia de dados e DevOps de dados</dd>
@@ -169,7 +175,7 @@ footer{padding:32px 0 56px;color:var(--soft);font-size:.85rem}
 
   <section class="wrap" id="projetos" data-rv>
     <p class="eyebrow">Projetos</p>
-    <h2>Três repositórios sobre os preços da ANP</h2>
+    <h2 data-scr>Três repositórios sobre os preços da ANP</h2>
     <div class="projects">
       <div class="card" data-rv>
         <h3>Pipeline de preços da ANP no Oracle</h3>
@@ -197,7 +203,7 @@ footer{padding:32px 0 56px;color:var(--soft);font-size:.85rem}
 
   <section class="wrap" id="trajetoria" data-rv>
     <p class="eyebrow">Trajetória</p>
-    <h2>Experiência</h2>
+    <h2 data-scr>Experiência</h2>
     <ol class="timeline">
       <li data-rv><i></i><time class="mono">2026 até hoje</time><h3>Analista de dados pleno</h3><span class="org">Winover</span><p>Pipelines em produção com Python, Airflow, SQL, PySpark, Databricks e Microsoft Fabric. Integração por APIs, controles de Data Quality e investigação de falhas até a causa raiz.</p></li>
       <li data-rv><i></i><time class="mono">2026</time><h3>Analista de BI júnior</h3><span class="org">Tel Contact Center</span><p>Dashboards gerenciais em Power BI para o Banco Safra, com modelagem e validação dos dados.</p></li>
@@ -207,7 +213,7 @@ footer{padding:32px 0 56px;color:var(--soft);font-size:.85rem}
 
   <section class="wrap" id="stack" data-rv>
     <p class="eyebrow">Stack</p>
-    <h2>Ferramentas do dia a dia</h2>
+    <h2 data-scr>Ferramentas do dia a dia</h2>
     <div class="stackgrid">
       <div data-rv><h3>Código e orquestração</h3><div class="chips"><span>Python</span><span>Airflow</span><span>Airflow 3</span><span>Git</span><span>GitHub Actions</span></div></div>
       <div data-rv><h3>Bancos de dados</h3><div class="chips"><span>SQL</span><span>Oracle</span></div></div>
@@ -220,7 +226,7 @@ footer{padding:32px 0 56px;color:var(--soft);font-size:.85rem}
 
   <section class="wrap contact" id="contato" data-rv>
     <p class="eyebrow">Contato</p>
-    <h2>Vamos conversar</h2>
+    <h2 data-scr>Vamos conversar</h2>
     <p style="color:var(--soft);max-width:60ch;margin:0 0 20px">Aberto a vagas de cloud, analista de dados, MIS e áreas relacionadas. O jeito mais rápido de falar comigo é pelo e-mail.</p>
     <a class="mail" id="mailBig" href="#"></a>
     <div class="cta">
@@ -260,31 +266,44 @@ nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
   navToggle.setAttribute("aria-expanded", "false");
 }));
 
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const GLY = "01<>/{}[]=+*#%_$";
+function scramble(el, dur){
+  const txt = el.textContent;
+  const t0 = performance.now();
+  (function tick(){
+    const p = Math.min(1, (performance.now() - t0) / dur);
+    el.textContent = txt.split("").map((c, i) => {
+      if (c === " ") return " ";
+      const reveal = p * txt.length - 4;
+      return i < reveal ? txt[i] : GLY[Math.floor(Math.random() * GLY.length)];
+    }).join("");
+    if (p < 1) requestAnimationFrame(tick); else el.textContent = txt;
+  })();
+}
+
 const io = new IntersectionObserver(es => es.forEach(en => {
   if (!en.isIntersecting) return;
-  en.target.classList.add("in");
-  io.unobserve(en.target);
+  const el = en.target;
+  el.classList.add("in");
+  if (el.matches("[data-scr]")) reduceMotion ? null : scramble(el, 500);
+  io.unobserve(el);
 }), {rootMargin:"0px 0px -10% 0px"});
-document.querySelectorAll("[data-rv]").forEach(el => io.observe(el));
+document.querySelectorAll("[data-rv],[data-scr]").forEach(el => io.observe(el));
 
-const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 if (!reduceMotion){
-  const GLY = "01<>/{}[]=+*#%_$";
-  function scramble(el, dur){
-    const txt = el.textContent;
-    const t0 = performance.now();
-    (function tick(){
-      const p = Math.min(1, (performance.now() - t0) / dur);
-      el.textContent = txt.split("").map((c, i) => {
-        if (c === " ") return " ";
-        const reveal = p * txt.length - 4;
-        return i < reveal ? txt[i] : GLY[Math.floor(Math.random() * GLY.length)];
-      }).join("");
-      if (p < 1) requestAnimationFrame(tick); else el.textContent = txt;
-    })();
-  }
   scramble(document.getElementById("heroTitle"), 650);
   setTimeout(() => scramble(document.getElementById("heroRole"), 550), 220);
+
+  const bgfx = document.querySelector(".bgfx");
+  let mx = -999, my = -999, tx = -999, ty = -999;
+  addEventListener("pointermove", e => { tx = e.clientX; ty = e.clientY; }, {passive:true});
+  (function frame(){
+    mx += (tx - mx) * .15; my += (ty - my) * .15;
+    bgfx.style.setProperty("--mx", mx + "px");
+    bgfx.style.setProperty("--my", my + "px");
+    requestAnimationFrame(frame);
+  })();
 }
 </script>
 </body>
