@@ -73,7 +73,7 @@ h2{font-size:clamp(1.5rem,3vw,1.9rem);font-weight:600;letter-spacing:-.02em;marg
 .term-bar i:nth-child(1){background:#FF5F56}
 .term-bar i:nth-child(2){background:#FFBD2E}
 .term-bar i:nth-child(3){background:#27C93F}
-.term-body{padding:18px 20px;color:#D8D8DC;font-size:.82rem;line-height:1.75;min-height:200px;white-space:pre-wrap;word-break:break-word}
+.term-body{padding:18px 20px;color:#D8D8DC;font-size:.74rem;line-height:1.65;min-height:360px;white-space:pre;overflow-x:auto}
 .term-body div{min-height:1.75em}
 .t-p{color:#FF5B5B;font-weight:600}
 .t-d{color:#6E6E76}
@@ -351,6 +351,16 @@ document.querySelectorAll("[data-rv],[data-scr]").forEach(el => io.observe(el));
 
 const esc = s => s.replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
 const TERM_LINES = [
+  [{t:"$ ",c:"t-p"},{t:"airflow standalone"}],
+  [{t:""}],
+  [{t:"  ____________       _____________"}],
+  [{t:" ____    |__( )_________  __/__  /________      __"}],
+  [{t:"____  /| |_  /__  ___/_  /_ __  /_  __ \\_ | /| / /"}],
+  [{t:"___  ___ |  / _  /   _  __/ _  / / /_/ /_ |/ |/ /"}],
+  [{t:" _/_/  |_/_/  /_/    /_/    /_/  \\____/____/|__/"}],
+  [{t:""}],
+  [{t:"[09:12:00] ",c:"t-d"},{t:"INFO  ",c:"t-i"},{t:"Airflow standalone is ready"}],
+  [{t:""}],
   [{t:"$ ",c:"t-p"},{t:"airflow dags trigger pipeline_anp_oracle"}],
   [{t:""}],
   [{t:"[09:12:03] ",c:"t-d"},{t:"INFO  ",c:"t-i"},{t:"DAG pipeline_anp_oracle iniciada"}],
